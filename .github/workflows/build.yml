@@ -1,0 +1,36 @@
+name: Build FriendsSMP
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Extract project
+        run: |
+          unzip -q FriendsSMP-source.zip -d .
+
+      - name: Build plugin
+        run: |
+          cd FriendsSMP
+          mvn -B package
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: FriendsSMP-Plugin
+          path: FriendsSMP/target/FriendsSMP-1.0.0.jar
